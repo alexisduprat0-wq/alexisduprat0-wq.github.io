@@ -3,46 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LaGaminerie · Analyse LoL</title>
-<meta name="description" content="Le tableur Google Sheets qui analyse tes ranked League of Legends : tape ton Riot ID, tes stats et les conseils du coach s'affichent.">
-<style>
-:root { --fond: #0b0d1a; --carte: #171a33; --bord: #2c3062; --texte: #eef0ff; --doux: #9aa0d0; --or: #c8aa6e; --cyan: #0ac8b9; }
-* { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(circle at 50% 0, #1b2150, var(--fond) 60%); color: var(--texte);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-h1 { font-size: clamp(32px, 8vw, 52px); line-height: 1.1; margin: 0 0 12px; color: var(--or); }
-.sous { color: var(--cyan); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
-p.intro { font-size: 18px; color: var(--doux); }
-.btn { display: inline-block; background: var(--or); color: var(--fond); font-weight: 800; padding: 14px 22px;
-  border-radius: 12px; text-decoration: none; margin: 12px 0 28px; }
-img { width: 100%; border-radius: 14px; border: 1px solid var(--bord); }
-ul { padding-left: 20px; } li { margin: 6px 0; }
-.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
-footer { color: var(--doux); font-size: 12px; margin-top: 40px; }
-</style>
+<title>LaGaminerie · Tableurs pour joueurs</title>
+<meta name="description" content="LaGaminerie : des tableurs Google Sheets prêts à l'emploi pour analyser et progresser. Premier tableur : Analyse LoL pour tes ranked League of Legends.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <div class="sous">LaGaminerie · Analyse LoL</div>
-  <h1>Tes ranked passées au microscope</h1>
-  <p class="intro">Un tableur Google Sheets : tu tapes ton Riot ID (Pseudo#TAG) et ta région, tes stats et les conseils du coach s'affichent tout seuls.</p>
-  <a class="btn" href="https://docs.google.com/spreadsheets/d/1gtTliOeG3DBOZd8vgTfc4b8fpvzc-m2sOlma0etCKsE/copy">Obtenir le tableur gratuitement</a>
-  <img src="accueil.jpg" alt="Onglet d'accueil du tableur avec le Riot ID et les statistiques">
-  <div class="carte">
-    <b>Ce que tu y trouves (gratuit)</b>
-    <ul>
-      <li>Vue d'ensemble, pool de champions et rôles</li>
-      <li>Objectifs (premier sang, tour, grubs, héraut, dragons, baron) et leur effet sur ton winrate</li>
-      <li>Côté bleu ou rouge, tendances d'or, de farm et de vision</li>
-      <li>Historique, records personnels et conseils du coach calculés sur tes propres parties</li>
-    </ul>
-    <p>Le tableur ne montre que tes propres données. Il ne classe ni ne juge les autres joueurs.</p>
-  </div>
+  <header><a href="index.html">LaGaminerie</a></header>
+  <div class="sous">Tableurs prêts à l'emploi</div>
+  <h1>Des tableurs qui font le travail pour toi</h1>
+  <p class="intro">Tu copies, tu remplis une case, tout se calcule. Choisis ton tableur :</p>
+  <div class="grille" id="grille"></div>
   <footer>
-    <a href="conditions.html" style="color:inherit">Conditions d'utilisation</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité</a><br>
+    <a href="conditions.html">Conditions d'utilisation</a> · <a href="confidentialite.html">Confidentialité</a><br>
     LaGaminerie · Analyse LoL isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
   </footer>
 </main>
+<script src="produits.js"></script>
+<script>
+const g = document.getElementById("grille");
+for (const p of PRODUITS) {
+  const a = document.createElement("a");
+  a.className = "produit";
+  a.href = "produit.html?id=" + encodeURIComponent(p.id);
+  const img = p.image ? '<img src="' + p.image + '" alt="">' : "";
+  a.innerHTML = img + "<div><h2></h2><p></p><span class=prix></span></div>";
+  a.querySelector("h2").textContent = p.nom;
+  a.querySelector("p").textContent = p.accroche;
+  a.querySelector(".prix").textContent = p.prix ? p.prix.toString().replace(".", ",") + " €" : "Gratuit";
+  g.appendChild(a);
+}
+</script>
 </body>
 </html>

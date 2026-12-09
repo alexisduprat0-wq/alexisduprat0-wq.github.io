@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaGaminerie · Tableur</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="etroit">
+  <header><a href="index.html">LaGaminerie</a></header>
+  <a class="retour" href="index.html">← Tous les tableurs</a>
+  <div id="contenu"></div>
+  <footer>
+    <a href="conditions.html">Conditions d'utilisation</a> · <a href="confidentialite.html">Confidentialité</a><br>
+    LaGaminerie · Analyse LoL isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+  </footer>
+</main>
+<script src="produits.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const p = PRODUITS.find(x => x.id === id);
+const c = document.getElementById("contenu");
+const el = (t, txt, cls) => { const e = document.createElement(t); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
+if (!p) {
+  c.append(el("h1", "Tableur introuvable"), el("p", "Retourne au catalogue.", "intro"));
+} else {
+  document.title = "LaGaminerie · " + p.nom;
+  const prix = p.prix ? p.prix.toString().replace(".", ",") + " €" : "Gratuit";
+  const btn = el("a", p.prix ? "Acheter (" + prix + ")" : "Obtenir le tableur gratuitement", "btn");
+  btn.href = p.lien;
+  c.append(el("div", p.nom, "sous"), el("h1", p.accroche), el("p", p.description, "intro"), btn);
+  if (p.image) { const i = el("img"); i.src = p.image; i.alt = "Aperçu de " + p.nom; c.append(i); }
+  const carte = el("div", null, "carte");
+  carte.append(el("b", "Ce que tu y trouves (" + prix.toLowerCase() + ")"));
+  const ul = el("ul");
+  p.points.forEach(t => ul.append(el("li", t)));
+  carte.append(ul);
+  if (p.mention) carte.append(el("p", p.mention));
+  c.append(carte);
+}
+</script>
+</body>
+</html>
